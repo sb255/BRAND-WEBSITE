@@ -4,14 +4,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
 const surveySchema = z.object({
-    name: z.string().trim().min(3, "Enter at least 3 characters"),
-    city: z.string().trim().min(3, "Enter a valid city"),
-    state: z.string().trim().min(2, "Enter a valid state"),
-    phone: z.string().regex(
-        /^[6-9]\d{9}$/,
-        "Enter a valid 10-digit Indian mobile number"
-    ),
-    email: z.email("Enter a valid email address")
+    name: z.string().trim().min(3).max(150),
+    city: z.string().trim().min(3).max(100),
+    state: z.string().trim().min(2).max(100),
+    email: z.email().max(255),
+    phone: z.string().trim().regex(/^[6-9]\d{9}$/, "Please enter a valid Indian phone number")
 });
 
 type SurveyFields = z.infer<typeof surveySchema>;
@@ -33,11 +30,11 @@ function SurveyForm() {
     } = useForm<SurveyFields>({
         resolver: zodResolver(surveySchema),
         defaultValues: {
-            name: "",
-            city: "",
-            state: "",
-            phone: "",
-            email: ""
+            name: "Samarth Bais",
+            city: "Boston",
+            state: "MA",
+            phone: "9090909090",
+            email: "samarth@groxifi.com"
         }
     });
 
@@ -67,7 +64,7 @@ function SurveyForm() {
             setMessage("");
             setSuccess(false);
 
-            const phoneNumber = `+91${getValues("phone")}`;
+            const phoneNumber = `${getValues("phone")}`;
 
             const response = await fetch(
                 `http://localhost:3000/api/otp/send`,
@@ -127,7 +124,7 @@ function SurveyForm() {
                         name: data.name,
                         city: data.city,
                         state: data.state,
-                        phone: `+91${data.phone}`,
+                        phone: `${data.phone}`,
                         email: data.email,
                         otp
                     })
