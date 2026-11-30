@@ -3,6 +3,8 @@ import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
+const BASE_URL: string= import.meta.env.VITE_BASE_URL;
+
 const surveySchema = z.object({
     name: z.string().trim().min(3).max(150),
     city: z.string().trim().min(3).max(100),
@@ -66,8 +68,10 @@ function SurveyForm() {
 
             const phoneNumber = `${getValues("phone")}`;
 
+            console.log(BASE_URL);
+
             const response = await fetch(
-                `http://localhost:3000/api/otp/send`,
+                `${BASE_URL}/api/otp/send`,
                 {
                     method: "POST",
                     headers: {
@@ -114,7 +118,7 @@ function SurveyForm() {
             setMessage("");
 
             const response = await fetch(
-                `http://localhost:3000/api/forms/verify-and-submit`,
+                `${BASE_URL}/api/forms/verify-and-submit`,
                 {
                     method: "POST",
                     headers: {
