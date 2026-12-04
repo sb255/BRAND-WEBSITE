@@ -71,7 +71,7 @@ function SurveyForm() {
             console.log(BASE_URL);
 
             const response = await fetch(
-                `${BASE_URL}/api/otp/send`,
+                `/api/otp/send`,
                 {
                     method: "POST",
                     headers: {
@@ -118,7 +118,7 @@ function SurveyForm() {
             setMessage("");
 
             const response = await fetch(
-                `${BASE_URL}/api/forms/verify-and-submit`,
+                `/api/forms/verify-and-submit`,
                 {
                     method: "POST",
                     headers: {
