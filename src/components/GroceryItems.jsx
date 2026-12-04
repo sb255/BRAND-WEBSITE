@@ -9,9 +9,7 @@ function GroceryItems(props) {
     const fetchData =  async () => {
 
         try{
-                const value = await fetch(
-                    "http://localhost:3000/api/users"
-                );
+                const value = await fetch("/backend");
 
                 const input = await value.json();
                 
